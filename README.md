@@ -1,5 +1,8 @@
 # UniSchedule — Üniversite Ders ve Sınav Çizelgeleme Sistemi
 
+> 🙏 Bitirme projemde danışmanım olan **Dr. Öğr. Üyesi Davut Arı**'ya katkılarından ve desteklerinden dolayı teşekkür etmekteyim.
+
+[![CI](https://github.com/EkemenCengel/UniSchedule/actions/workflows/ci.yml/badge.svg)](https://github.com/EkemenCengel/UniSchedule/actions/workflows/ci.yml)
 ![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
@@ -127,7 +130,7 @@ Ayrıntılı anlatım ve her ekranın açıklaması: **[docs/KULLANIM_KILAVUZU.m
 ### 0) Depoyu klonlayın
 
 ```bash
-git clone <depo-adresi> UniSchedule
+git clone https://github.com/EkemenCengel/UniSchedule.git
 cd UniSchedule
 ```
 
