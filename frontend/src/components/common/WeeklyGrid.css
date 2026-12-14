@@ -1,0 +1,437 @@
+/* ─── Haftalık Çizelge ───────────────────────────────────────────
+   Kart rengi --entry-color (derse göre, utils/courseColors) ile verilir;
+   arka plan/metin tonları color-mix ile o renkten türetilir, böylece
+   açık ve koyu temada aynı palet okunaklı kalır. */
+
+.weekly-grid-wrapper {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* Araç çubuğu: arama + eşleşme sayısı + ders lejantı */
+.weekly-grid__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.weekly-grid__search {
+  position: relative;
+  flex: 0 1 300px;
+  min-width: 200px;
+}
+
+.weekly-grid__search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+.weekly-grid__search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 32px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.weekly-grid__search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.weekly-grid__search input:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: var(--focus-ring);
+}
+
+.weekly-grid__search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.weekly-grid__search-clear:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.weekly-grid__match-count {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--primary-700);
+  background: rgba(var(--primary-rgb), 0.1);
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+}
+
+.weekly-grid__match-count.is-empty {
+  color: var(--error-600);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="dark"] .weekly-grid__match-count { color: var(--primary-300); }
+
+.weekly-grid__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  flex: 1 1 100%;
+}
+
+.weekly-grid__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 260px;
+  padding: 3px 10px 3px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.weekly-grid__legend-item:hover {
+  border-color: var(--entry-color);
+}
+
+.weekly-grid__legend-item.is-active {
+  border-color: var(--entry-color);
+  background: color-mix(in srgb, var(--entry-color) 14%, var(--bg-primary));
+  color: var(--text-primary);
+}
+
+.weekly-grid__legend-item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.weekly-grid__legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--entry-color);
+  flex-shrink: 0;
+}
+
+.weekly-grid__legend-code {
+  font-weight: 700;
+  color: color-mix(in srgb, var(--entry-color) 75%, var(--text-primary));
+}
+
+.weekly-grid__legend-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tablo */
+.weekly-grid-scroll {
+  overflow-x: auto;
+}
+
+.weekly-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 760px;
+  table-layout: fixed;
+}
+
+.weekly-grid__time-header,
+.weekly-grid__time-cell {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  width: 76px;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border-color);
+}
+
+.weekly-grid__time-header {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.weekly-grid__day-header {
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--border-color);
+  border-left: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  text-align: center;
+}
+
+.weekly-grid__time-header + .weekly-grid__day-header {
+  border-left: none;
+}
+
+.weekly-grid__day-name {
+  display: block;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.weekly-grid__day-count {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.weekly-grid__time-cell {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: top;
+  text-align: right;
+}
+
+.weekly-grid__time-start {
+  display: block;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.weekly-grid__time-end {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.weekly-grid__cell {
+  padding: 4px;
+  border-bottom: 1px solid var(--border-color);
+  border-left: 1px solid var(--border-color);
+  vertical-align: top;
+  height: 72px;
+  transition: background var(--transition-fast);
+}
+
+.weekly-grid__time-cell + .weekly-grid__cell {
+  border-left: none;
+}
+
+/* Ders olmayan saat satırları daha sakin görünsün */
+.weekly-grid__row--empty .weekly-grid__cell {
+  height: 44px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 6px,
+      color-mix(in srgb, var(--border-color) 35%, transparent) 6px 7px
+    );
+}
+
+.weekly-grid__row--empty .weekly-grid__time-start {
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+tbody tr:last-child .weekly-grid__cell,
+tbody tr:last-child .weekly-grid__time-cell {
+  border-bottom: none;
+}
+
+.weekly-grid__cell--editable:hover {
+  background: color-mix(in srgb, var(--primary-500) 4%, transparent);
+}
+
+.weekly-grid__cell--drag-over {
+  background: color-mix(in srgb, var(--primary-400) 14%, transparent) !important;
+  box-shadow: inset 0 0 0 2px var(--primary-400);
+}
+
+/* Ders kartı */
+.weekly-grid__entry {
+  --entry-color: var(--primary-500);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px 6px 10px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--entry-color) 10%, var(--bg-primary));
+  border: 1px solid color-mix(in srgb, var(--entry-color) 22%, transparent);
+  font-size: 11px;
+  line-height: 1.3;
+  overflow: hidden;
+  transition: opacity var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.weekly-grid__entry:last-child {
+  margin-bottom: 0;
+}
+
+/* Sol renk şeridi */
+.weekly-grid__entry::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--entry-color);
+}
+
+.weekly-grid__entry-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.weekly-grid__entry-code {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--entry-color) 72%, #0f1f33);
+}
+
+[data-theme="dark"] .weekly-grid__entry-code {
+  color: color-mix(in srgb, var(--entry-color) 55%, #ffffff);
+}
+
+.weekly-grid__entry-group {
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--entry-color) 18%, transparent);
+  color: var(--text-primary);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.weekly-grid__entry-manual {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.weekly-grid__entry-group + .weekly-grid__entry-manual {
+  margin-left: 0;
+}
+
+.weekly-grid__entry-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weekly-grid__entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.weekly-grid__entry-meta svg {
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.weekly-grid__entry-meta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Etkileşim */
+.weekly-grid__entry--interactive {
+  cursor: pointer;
+}
+
+.weekly-grid__entry--interactive:hover {
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--entry-color) 45%, transparent);
+  transform: translateY(-1px);
+}
+
+.weekly-grid__entry--interactive:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--entry-color);
+}
+
+.weekly-grid__entry[draggable="true"] {
+  cursor: grab;
+}
+
+.weekly-grid__entry[draggable="true"]:active {
+  cursor: grabbing;
+  opacity: 0.6;
+}
+
+/* Arama vurgusu */
+.weekly-grid__entry--dim {
+  opacity: 0.22;
+  filter: grayscale(0.6);
+}
+
+.weekly-grid__entry--hit {
+  box-shadow: 0 0 0 2px var(--entry-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weekly-grid__entry,
+  .weekly-grid__cell {
+    transition: none;
+  }
+  .weekly-grid__entry--interactive:hover {
+    transform: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .weekly-grid {
+    min-width: 640px;
+  }
+
+  .weekly-grid__time-header,
+  .weekly-grid__time-cell {
+    width: 60px;
+  }
+
+  .weekly-grid__toolbar {
+    padding: var(--space-3);
+  }
+
+  .weekly-grid__search {
+    flex: 1 1 100%;
+  }
+}

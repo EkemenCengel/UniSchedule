@@ -1,0 +1,58 @@
+# ── Yerel gizli ayarlar (ASLA commit edilmez) ───────────────────────
+# Gerçek MySQL şifresi / JWT anahtarı bu dosyalarda tutulur; şablonları:
+#   API/appsettings.Development.example.json, frontend/.env.example
+API/appsettings.Development.json
+API/appsettings.Local.json
+API/appsettings.Production.json
+**/.env
+**/.env.*
+!**/.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+
+# ── .NET derleme çıktısı ───────────────────────────────────────────
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+TestResults/
+*.binlog
+*.user
+*.suo
+*.rsuser
+*.userprefs
+*.nupkg
+
+# ── IDE / editör ───────────────────────────────────────────────────
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.claude/
+
+# ── Node / Vite (frontend) ─────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+coverage/
+
+# ── Loglar ─────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ── Python yardımcı betikleri ──────────────────────────────────────
+__pycache__/
+*.pyc
+
+# ── Office geçici kilit dosyaları ──────────────────────────────────
+~$*
+
+# ── İşletim sistemi ────────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store

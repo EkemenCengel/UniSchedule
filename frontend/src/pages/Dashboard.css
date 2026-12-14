@@ -1,0 +1,387 @@
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.dashboard-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+
+.dashboard-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.dashboard-card__icon--primary { background: rgba(var(--primary-rgb), 0.12); color: var(--primary-600); }
+.dashboard-card__icon--success { background: rgba(34, 197, 94, 0.12); color: var(--success-600); }
+.dashboard-card__icon--warning { background: rgba(245, 158, 11, 0.14); color: var(--warning-600); }
+.dashboard-card__icon--info    { background: rgba(59, 130, 246, 0.12); color: var(--info-600); }
+.dashboard-card__icon--navy    { background: rgba(26, 58, 92, 0.12); color: var(--navy-700); }
+
+[data-theme="dark"] .dashboard-card__icon--primary { color: var(--primary-300); }
+[data-theme="dark"] .dashboard-card__icon--navy { background: rgba(195, 208, 222, 0.12); color: #c3d0de; }
+
+.dashboard-card__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-card__count {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.dashboard-card__label {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .dashboard-schedule-info {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-quick-actions {
+    flex-direction: column;
+  }
+
+  .dashboard-quick-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  .dashboard-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .dashboard-card__icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+
+  .dashboard-card__count {
+    font-size: var(--font-xl);
+  }
+}
+
+/* Schedule Info */
+.dashboard-schedule-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.dashboard-schedule-stat {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.dashboard-schedule-stat__label {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.dashboard-schedule-stat__value {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dashboard-quick-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.dashboard-schedule-stat__value.is-good { color: var(--success-600); }
+.dashboard-schedule-stat__value.is-bad { color: var(--error-600); }
+
+.dashboard-schedule-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.dashboard-schedule-name span {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.stat-row {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.stat-row strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Activities */
+.dashboard-activities {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  list-style: none;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.dashboard-activity__title {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dashboard-activity {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.dashboard-activity:hover {
+  background: var(--bg-secondary);
+}
+
+.dashboard-activity__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.dashboard-activity__dot--create {
+  background: var(--success-500);
+}
+
+.dashboard-activity__dot--update {
+  background: var(--info-500);
+}
+
+.dashboard-activity__dot--schedule {
+  background: var(--primary-500);
+}
+
+.dashboard-activity__dot--delete {
+  background: var(--error-500);
+}
+
+.dashboard-activity__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dashboard-activity__text {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* ─── Planlama Akışı (yönetici rolleri) ─── */
+.workflow {
+  margin-bottom: var(--space-5);
+}
+
+.workflow__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.workflow__progress-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  min-width: 200px;
+}
+
+.workflow__progress-text {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.workflow__progress {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-hover);
+  overflow: hidden;
+}
+
+.workflow__progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary-400), var(--primary-600));
+  transition: width var(--transition-slow);
+}
+
+.workflow__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.workflow-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+}
+
+.workflow-step--current {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.12);
+}
+
+.workflow-step--done {
+  background: var(--bg-secondary);
+}
+
+.workflow-step__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.workflow-step__num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.workflow-step--done .workflow-step__num {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--success-600);
+}
+
+.workflow-step--current .workflow-step__num {
+  background: var(--primary-600);
+  color: #fff;
+}
+
+.workflow-step__status {
+  margin-left: auto;
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.workflow-step--done .workflow-step__status { color: var(--success-600); }
+.workflow-step--current .workflow-step__status { color: var(--primary-600); }
+[data-theme="dark"] .workflow-step--current .workflow-step__status { color: var(--primary-300); }
+
+.workflow-step__title {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.workflow-step__desc {
+  flex: 1;
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.workflow-step__action {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 1100px) {
+  .workflow__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .workflow__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow__progress-wrap {
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
+.dashboard-activity__time {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}

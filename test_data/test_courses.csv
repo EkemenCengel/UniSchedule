@@ -1,0 +1,6 @@
+code,name,hoursTheory,hoursLab,requiresLab,departmentCode
+CENG401,Advanced Algorithms,4,0,false,CENG
+CENG403,Machine Learning,3,0,false,CENG
+CENG405,Computer Vision,2,2,true,CENG
+CENG407,Distributed Systems,4,0,false,CENG
+CENG409,Mobile App Development,3,2,true,CENG

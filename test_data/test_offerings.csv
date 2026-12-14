@@ -1,0 +1,11 @@
+courseCode,instructorEmail,studentGroupCode,semesterName,weeklySessionCount,sessionDurationSlots,requiredRoomType,mustBeConsecutive
+CENG401,ayse.yilmaz@unischedule.local,CENG3A,2026-2027 Guz,2,2,Classroom,false
+CENG401,ayse.yilmaz@unischedule.local,CENG3B,2026-2027 Guz,2,2,Classroom,false
+CENG403,mehmet.demir@unischedule.local,CENG3A,2026-2027 Guz,3,1,Classroom,false
+CENG403,mehmet.demir@unischedule.local,CENG3B,2026-2027 Guz,3,1,Classroom,false
+CENG405,ayse.yilmaz@unischedule.local,CENG3A,2026-2027 Guz,1,2,Lab,true
+CENG405,ayse.yilmaz@unischedule.local,CENG3B,2026-2027 Guz,1,2,Lab,true
+CENG407,mehmet.demir@unischedule.local,CENG3A,2026-2027 Guz,2,2,Classroom,false
+CENG407,mehmet.demir@unischedule.local,CENG3B,2026-2027 Guz,2,2,Classroom,false
+CENG409,ayse.yilmaz@unischedule.local,CENG3A,2026-2027 Guz,3,1,Classroom,false
+CENG409,ayse.yilmaz@unischedule.local,CENG3B,2026-2027 Guz,3,1,Classroom,false

@@ -1,0 +1,20 @@
+# Satır sonlarını depoda LF olarak normalize et; Windows'ta çalışma kopyası CRLF olabilir.
+* text=auto
+
+*.cs      text diff=csharp
+*.csproj  text
+*.sln     text eol=crlf
+*.json    text
+*.js      text
+*.jsx     text
+*.css     text
+*.md      text diff=markdown
+*.ps1     text eol=crlf
+
+# İkili dosyalar
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.docx  binary
+*.pdf   binary
+*.ttf   binary

@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* JSX & JS support — Madde #13:
+       Proje şu an .jsx dosyaları kullanıyor; allowJs + jsx="preserve" ile tsc bu dosyaları
+       parse edebiliyor. checkJs=false sayesinde mevcut JS kodunda tip hatası raporlanmıyor
+       (kademeli geçişe izin veriyor). Aşağıdaki strict ayarlar gelecek .tsx dosyaları için
+       guardrail olarak korunuyor — yeni eklenen TS/TSX dosyalarına otomatik uygulanacak.
+       Per-file `// @ts-check` ile bir .jsx dosyasını opt-in tip kontrolüne alabilirsin. */
+    "jsx": "preserve",
+    "allowJs": true,
+    "checkJs": false,
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src"]
+}

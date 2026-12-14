@@ -1,0 +1,111 @@
+/* OfferingPicker — ders (offering) seçim bileşeni.
+   Daha önce bu sınıfların CSS'i yoktu; bileşen stilsiz render oluyordu. */
+
+.offering-picker {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  padding: var(--space-4);
+}
+
+.offering-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.offering-picker-count {
+  font-size: var(--font-xs, 0.75rem);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.offering-picker-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.offering-picker-toolbar .form-input {
+  flex: 1 1 200px;
+  min-width: 160px;
+}
+
+.offering-picker-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.offering-picker-filters .form-select {
+  flex: 0 1 220px;
+}
+
+.offering-picker-selected-only {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-sm, 0.875rem);
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.offering-picker-groups {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.offering-picker-group {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.offering-picker-group:last-child {
+  border-bottom: none;
+}
+
+.offering-picker-group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-secondary);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.offering-picker-items {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1) var(--space-2);
+}
+
+.offering-picker-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-sm, 0.875rem);
+}
+
+.offering-picker-item:hover {
+  background: var(--bg-secondary);
+}
+
+.offering-picker-empty {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--text-secondary);
+}

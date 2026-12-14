@@ -1,0 +1,26 @@
+.layout {
+  min-height: 100vh;
+}
+
+.layout__content {
+  margin-left: var(--sidebar-offset, var(--sidebar-width));
+  margin-top: var(--topbar-height);
+  min-height: calc(100vh - var(--topbar-height));
+  transition: margin-left var(--transition-base);
+  background: var(--bg-secondary);
+}
+
+.layout__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 95;
+  animation: fadeIn 200ms ease;
+}
+
+@media (max-width: 768px) {
+  .layout__content {
+    margin-left: 0;
+    --sidebar-offset: 0px;
+  }
+}
